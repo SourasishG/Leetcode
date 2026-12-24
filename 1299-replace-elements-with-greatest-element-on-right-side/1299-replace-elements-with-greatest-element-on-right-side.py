@@ -1,15 +1,15 @@
-class Solution:
+class Solution(object):
     def replaceElements(self, arr):
+        n = len(arr)
+        res = [-1] * n
 
-        max_right = -1
+        largest = arr[-1]
 
-        for i in range(len(arr) - 1, -1, -1):
+        for i in range(n - 2 , -1 , -1):
+            res[i] = largest
+            
+            if arr[i] > largest:
+                largest = arr[i]
 
-            current = arr[i]
 
-            arr[i] = max_right
-
-            if current > max_right:
-                max_right = current
-
-        return arr
+        return res 
